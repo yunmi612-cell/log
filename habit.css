@@ -1,0 +1,195 @@
+/* 습관 상세 화면 · 세로에서는 카드 아래, 가로에서는 카드 오른쪽에 탭 내용 배치 */
+.detail {
+  padding: 0.7rem var(--gutter) 1.2rem;
+}
+
+.detail h1 {
+  margin-bottom: 0.85rem;
+  color: #151c19;
+  font-size: clamp(1.45rem, 5.8vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.detail-overview { min-width: 0; }
+.detail-habit {
+  --image-size: 2.6rem;
+  min-height: 4.4rem;
+  border-radius: 0.95rem;
+  color: #14231b;
+}
+
+.detail-habit .habit-name {
+  font-size: clamp(1.1rem, 5.1vw, 1.38rem);
+}
+
+.detail-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0.22rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-tabs button {
+  position: relative;
+  min-height: 2.75rem;
+  padding: 0.28rem 0.15rem;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-weight: 740;
+}
+
+.detail-tabs [aria-selected="true"] { color: var(--green-dark); }
+.detail-tabs [aria-selected="true"]::after {
+  position: absolute;
+  inset-inline: 0.08rem;
+  bottom: -1px;
+  height: 0.22rem;
+  border-radius: 2rem;
+  background: var(--green);
+  content: "";
+}
+
+.detail-panel {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 13.3rem;
+  margin-top: 1.35rem;
+  padding: 1.15rem clamp(0.65rem, 7vw, 2.1rem) 1.35rem;
+  border-radius: 1rem;
+  background: var(--mint);
+  text-align: center;
+}
+
+.detail-panel h2 {
+  color: #14231b;
+  font-size: clamp(1.08rem, 5vw, 1.3rem);
+  font-weight: 790;
+  line-height: 1.25;
+}
+
+.promise-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.promise-title::before, .promise-title::after {
+  width: 0.65rem;
+  height: 0.58rem;
+  background:
+    linear-gradient(var(--green), var(--green)) 0 0 / 0.5rem 0.1rem,
+    linear-gradient(var(--green), var(--green)) 0 100% / 0.38rem 0.1rem;
+  background-repeat: no-repeat;
+  transform: skewX(25deg) rotate(12deg);
+  content: "";
+}
+.promise-title::after { transform: scaleX(-1) skewX(25deg) rotate(12deg); }
+
+.promise-days {
+  --circle-size: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.day-button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.28rem;
+  min-width: 0;
+  border-radius: 0.65rem;
+  padding: 0;
+  background: transparent;
+  color: #1e2822;
+  font-size: 0.82rem;
+  font-weight: 770;
+}
+
+.day-button + .day-button::before {
+  position: absolute;
+  top: calc(var(--circle-size) / 2 - 1px);
+  right: calc(50% + var(--circle-size) / 2 + 0.35rem);
+  width: max(0px, calc(100% - var(--circle-size) - 0.7rem));
+  height: 2px;
+  border-radius: 2px;
+  background: #b7c3bb;
+  content: "";
+  pointer-events: none;
+}
+
+.day-circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border: 2px solid #a6b2aa;
+  border-radius: 50%;
+  background: #f6f7f6;
+}
+
+.day-button[aria-pressed="true"] .day-circle {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.day-button[aria-pressed="true"] .day-circle::after {
+  width: 0.72rem;
+  height: 0.41rem;
+  margin-top: -0.13rem;
+  border: solid #fff;
+  border-width: 0 0 0.17rem 0.17rem;
+  transform: rotate(-45deg);
+  content: "";
+}
+
+.progress-summary {
+  width: 100%;
+  padding: 0.53rem 0.35rem;
+  border-radius: 2rem;
+  background: #fff;
+  color: var(--green-dark);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.detail-panel .primary-button { min-height: 2.75rem; }
+
+@media (orientation: landscape) and (max-height: 37rem) and (min-width: 31rem) {
+  .detail { flex: 1; padding-block: 0.45rem 0.5rem; }
+  .detail h1 { margin-bottom: 0.55rem; font-size: 1.42rem; }
+  .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: clamp(0.75rem, 4vw, 2rem);
+    align-items: center;
+  }
+  .detail-panel {
+    gap: 0.7rem;
+    min-height: 10rem;
+    margin-top: 0;
+    padding: 0.75rem clamp(0.55rem, 2.5vw, 1.5rem);
+  }
+}
+
+@media (orientation: portrait) and (min-height: 46rem) and (min-width: 22.5rem) {
+  .detail { padding-top: 1.55rem; }
+  .detail h1 { margin-bottom: 1.25rem; font-size: 1.82rem; }
+  .detail-habit { --image-size: 2.85rem; min-height: 5.2rem; }
+  .detail-tabs { margin-top: 0.55rem; }
+  .detail-tabs button { min-height: 3.05rem; }
+  .detail-panel { gap: 1.3rem; min-height: 16.6rem; margin-top: 1.9rem; }
+  .promise-days { --circle-size: 2.65rem; }
+  .progress-summary { padding-block: 0.67rem; }
+}

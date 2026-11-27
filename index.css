@@ -1,0 +1,128 @@
+/* 메인 화면 · 세로에서는 위아래, 가로에서는 좌우로 배치 */
+.home {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.75rem var(--gutter) 0.9rem;
+}
+
+.home-filters, .home-selection { min-width: 0; }
+.home-title { text-align: center; }
+
+.home-title h1 {
+  font-size: clamp(1.45rem, 6.1vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+}
+
+.home-title p {
+  margin-top: 0.2rem;
+  color: #204531;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.age-options, .place-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.5rem;
+}
+
+.age-options { margin: 0.65rem 0 0.5rem; }
+.place-options { row-gap: 0.25rem; }
+
+.age-options button, .place-options button {
+  min-height: 2.75rem;
+  border-radius: 2rem;
+  background: var(--mint);
+  font-weight: 740;
+  line-height: 1.25;
+}
+
+.age-options button { padding: 0.25rem; color: var(--green-dark); font-size: 0.9rem; }
+
+.place-section h2 {
+  margin: 0 0 0.25rem 0.2rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.place-options button {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-width: 0;
+  padding: 0.25rem clamp(0.42rem, 2.3vw, 0.78rem);
+  font-size: 0.93rem;
+  text-align: start;
+  word-break: keep-all;
+}
+
+.place-options .ui-icon { width: 1.15rem; height: 1.15rem; }
+.age-options [aria-pressed="true"], .place-options [aria-pressed="true"] {
+  background: var(--green);
+  color: #fff;
+}
+.place-options [aria-pressed="true"] .ui-icon { filter: brightness(0) invert(1); }
+.home-selection { display: grid; align-content: start; gap: 0.4rem; }
+.home-habit { --image-size: 1.95rem; }
+
+@media (orientation: landscape) and (max-height: 37rem) and (min-width: 31rem) {
+  .home {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(0.75rem, 4vw, 2.3rem);
+    align-items: center;
+    flex: 1;
+    padding-block: 0.3rem;
+  }
+
+  .home-title { text-align: left; }
+  .home-title h1 { font-size: clamp(1.32rem, 4vw, 1.66rem); }
+  .home-title p { margin-top: 0.1rem; }
+  .age-options { margin: 0.38rem 0 0.3rem; }
+  .age-options button, .place-options button { min-height: 2.2rem; }
+  .place-options { row-gap: 0.2rem; }
+  .place-options button { font-size: 0.86rem; }
+  .home-selection { gap: 0.55rem; }
+}
+
+@media (orientation: landscape) and (max-height: 37rem) and (min-width: 51rem) {
+  .home { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); }
+  .place-options { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; }
+  .place-options button { padding-inline: 0.4rem; gap: 0.28rem; }
+}
+
+@media (orientation: portrait) and (max-height: 38rem) {
+  .home { gap: 0.55rem; padding-block: 0.5rem 0.6rem; }
+  .age-options button, .place-options button { min-height: 2.5rem; }
+}
+
+@media (orientation: portrait) and (min-height: 46rem) and (min-width: 22.5rem) {
+  .home { gap: 0.9rem; padding-block: 1.35rem 1.15rem; }
+  .home-title h1 { font-size: clamp(1.65rem, 7vw, 1.95rem); }
+  .home-title p { margin-top: 0.35rem; }
+  .age-options { margin: 1rem 0 0.75rem; }
+  .age-options button, .place-options button { min-height: 3.16rem; }
+  .place-section h2 { margin-bottom: 0.42rem; }
+  .place-options { row-gap: 0.4rem; }
+  .home-selection { gap: 0.5rem; }
+  .home-habit { --image-size: 2.05rem; min-height: 4.35rem; }
+  .home-selection .primary-button { min-height: 3.65rem; }
+}
+
+@media (orientation: landscape) and (max-height: 24rem) and (min-width: 31rem) and (max-width: 50.99rem) {
+  .home { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); }
+  .place-options { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.2rem; }
+  .place-options button {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.12rem;
+    min-height: 2.35rem;
+    padding: 0.12rem 0.05rem;
+    font-size: clamp(0.67rem, 1.85vw, 0.79rem);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .place-options .ui-icon { width: 0.95rem; height: 0.95rem; }
+}

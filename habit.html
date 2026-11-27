@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>습관 상세 | 키움로그</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="habit.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="habit">
+  <div class="app-shell">
+    <header class="app-header">
+      <button class="icon-button" type="button" data-home-menu aria-label="메뉴 열기" aria-expanded="false" aria-controls="home-menu">
+        <img class="ui-icon" src="assets/menu.png" alt="">
+      </button>
+      <a class="brand" href="index.html" aria-label="키움로그 홈">
+        <!-- 로고 이미지를 바꾸려면 src에 새 파일 경로를 넣으세요. -->
+        <span class="brand-image"><img src="assets/sprout.png" alt=""></span>
+        <span class="brand-name" lang="en">Kiwoomlog</span>
+        <span class="brand-caption">키움로그</span>
+      </a>
+      <button class="icon-button" type="button" data-notice="새 알림이 없어요." aria-label="알림">
+        <img class="ui-icon" src="assets/bell.png" alt="">
+      </button>
+      <nav class="header-menu" id="home-menu" aria-label="메뉴" hidden>
+        <a href="index.html">좋은 습관 플레이북</a>
+        <a href="habit.html">3일 약속</a>
+      </nav>
+    </header>
+    <main class="detail" id="main-content">
+      <h1>습관 상세</h1>
+
+      <div class="detail-layout">
+        <div class="detail-overview">
+          <div class="habit-card detail-habit">
+            <!-- 다른 사진이나 그림을 사용하려면 src 경로를 교체하세요. -->
+            <span class="image-slot"><img src="assets/tooth.png" alt="" data-habit-image></span>
+            <p class="habit-name" data-habit-name>아침 식사 뒤 양치</p>
+          </div>
+
+          <div class="detail-tabs" role="tablist" aria-label="습관 보기">
+            <button type="button" role="tab" id="tab-today" aria-controls="panel-today" aria-selected="false" tabindex="-1" data-tab="today">오늘</button>
+            <button type="button" role="tab" id="tab-promise" aria-controls="panel-promise" aria-selected="true" data-tab="promise">3일 약속</button>
+            <button type="button" role="tab" id="tab-record" aria-controls="panel-record" aria-selected="false" tabindex="-1" data-tab="record">기록</button>
+          </div>
+        </div>
+
+        <section class="detail-panel" role="tabpanel" id="panel-today" aria-labelledby="tab-today" tabindex="0" hidden>
+          <h2>오늘의 실천</h2>
+          <p>지금 실천할 날을 확인해 보세요.</p>
+          <button class="primary-button" type="button" data-jump-to-promise>3일 약속 보기</button>
+        </section>
+
+        <section class="detail-panel promise-panel" role="tabpanel" id="panel-promise" aria-labelledby="tab-promise" tabindex="0">
+          <h2 class="promise-title">3일 습관 약속</h2>
+          <div class="promise-days" role="group" aria-label="일차별 실천 기록">
+            <button class="day-button" type="button" data-day="1" aria-pressed="true"><span class="day-circle" aria-hidden="true"></span>1일차</button>
+            <button class="day-button" type="button" data-day="2" aria-pressed="false"><span class="day-circle" aria-hidden="true"></span>2일차</button>
+            <button class="day-button" type="button" data-day="3" aria-pressed="false"><span class="day-circle" aria-hidden="true"></span>3일차</button>
+          </div>
+          <p class="progress-summary" data-summary aria-live="polite">1 / 3일 실천 완료</p>
+        </section>
+
+        <section class="detail-panel" role="tabpanel" id="panel-record" aria-labelledby="tab-record" tabindex="0" hidden>
+          <h2>실천 기록</h2>
+          <p class="progress-summary" data-summary>1 / 3일 실천 완료</p>
+          <p data-record-message>1일차에 실천했어요.</p>
+        </section>
+      </div>
+    </main>
+    <nav class="app-nav" aria-label="하단 메뉴">
+      <a href="index.html" aria-current="page"><img class="ui-icon" src="assets/home.png" alt="">홈</a>
+      <a href="habit.html?tab=record"><img class="ui-icon" src="assets/record.png" alt="">기록</a>
+      <button type="button" data-notice="마을은 이 화면에서 미리 볼 수 없어요."><img class="ui-icon" src="assets/village.png" alt="">마을</button>
+      <button type="button" data-notice="장소를 고르고 습관을 3일 약속에 담아보세요."><img class="ui-icon" src="assets/guide.png" alt="">가이드</button>
+      <button type="button" data-notice="마이는 이 화면에서 미리 볼 수 없어요."><img class="ui-icon" src="assets/profile.png" alt="">마이</button>
+    </nav>
+    <p class="toast" aria-live="polite" hidden></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,231 @@
+/* 공통 색상, 글꼴, 상단·하단 메뉴 */
+:root {
+  --green: #087b49;
+  --green-dark: #076b40;
+  --green-bright: #00b75d;
+  --mint: #e3f3e8;
+  --ink: #102333;
+  --text-soft: #47534e;
+  --line: #e7ede9;
+  --gutter: clamp(0.875rem, 6vw, 1.5rem);
+  --nav-height: 3.75rem;
+  font-family: system-ui, -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f2f7f3; }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { border: 0; cursor: pointer; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; }
+a:focus-visible, button:focus-visible, [role="tabpanel"]:focus-visible {
+  outline: 3px solid #17985e;
+  outline-offset: 2px;
+}
+
+.app-shell {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 34rem);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  background: #fff;
+}
+
+.app-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  align-items: center;
+  justify-items: center;
+  min-height: calc(3.75rem + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(0.5rem, calc(var(--gutter) - 0.625rem)) 0;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+}
+
+.ui-icon {
+  display: block;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+
+.icon-button .ui-icon, .app-nav .ui-icon {
+  filter: grayscale(1) brightness(0.76);
+}
+
+.brand {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  padding-top: 0.45rem;
+  color: var(--green-dark);
+  line-height: 1.06;
+}
+
+.brand-name { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.055em; }
+.brand-caption { margin-top: 0.15rem; color: #37443c; font-size: 0.72rem; font-weight: 700; }
+
+.brand-image {
+  position: absolute;
+  top: -0.36rem;
+  right: 0.2rem;
+  width: 1.15rem;
+  height: 1rem;
+}
+
+.brand-image img, .image-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.header-menu {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: var(--gutter);
+  display: grid;
+  z-index: 3;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 0.35rem 1.2rem rgb(12 57 35 / 12%);
+}
+
+.header-menu a { padding: 0.75rem; border-radius: 0.55rem; font-weight: 700; }
+.header-menu a:hover { background: var(--mint); }
+
+.habit-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 3.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 1.15rem;
+  background: var(--mint);
+}
+
+.habit-name {
+  min-width: 0;
+  font-size: clamp(1.05rem, 4.65vw, 1.2rem);
+  font-weight: 770;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+/* 그림 크기나 비율이 달라져도 카드에서 차지하는 공간은 일정합니다. */
+.image-slot {
+  display: block;
+  flex: none;
+  width: var(--image-size, 2rem);
+  height: var(--image-size, 2rem);
+}
+
+.primary-button {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 3.1rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 1.15rem;
+  background: var(--green);
+  color: #fff;
+  text-align: center;
+  font-weight: 760;
+  line-height: 1.3;
+}
+
+.primary-button:hover { background: var(--green-dark); }
+
+.app-nav {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  min-height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  margin-top: auto;
+  padding: 0.2rem 0.35rem max(0.24rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.app-nav a, .app-nav button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.15rem;
+  min-height: 2.75rem;
+  padding: 0.2rem;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.app-nav [aria-current="page"] { color: var(--green); }
+.app-nav [aria-current="page"] .ui-icon { filter: brightness(1.25) saturate(1.4); }
+
+.toast {
+  position: fixed;
+  z-index: 5;
+  bottom: calc(var(--nav-height) + 0.6rem + env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: min(calc(100% - 2rem), 26rem);
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.75rem;
+  background: #123c2b;
+  color: #fff;
+  font-size: 0.875rem;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+@media (orientation: landscape) and (max-height: 37rem) {
+  :root { --nav-height: 3.1rem; }
+  .app-shell { width: min(100%, 60rem); }
+  .app-header { min-height: calc(3.05rem + env(safe-area-inset-top)); }
+  .app-nav .ui-icon { width: 1.05rem; height: 1.05rem; }
+}
+
+@media (forced-colors: active) {
+  button[aria-pressed="true"], .primary-button { border: 2px solid ButtonText; }
+}
+
+@media (orientation: portrait) and (max-height: 38rem) {
+  .app-header { min-height: calc(3.25rem + env(safe-area-inset-top)); }
+}
+
+@media (orientation: portrait) and (min-height: 46rem) and (min-width: 22.5rem) {
+  :root { --nav-height: 4.3rem; }
+  .app-header { min-height: calc(5.1rem + env(safe-area-inset-top)); }
+}
